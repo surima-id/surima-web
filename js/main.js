@@ -39,14 +39,25 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.remove("lightbox-open");
   }
 
+  function open(img) {
+    overlayImg.src = img.src;
+    overlayImg.alt = img.alt;
+    overlayImg.className = img.classList.contains("zoomable-fit") ? "lightbox-fit" : "";
+    overlay.classList.add("open");
+    document.body.classList.add("lightbox-open");
+    overlay.scrollTop = 0;
+    overlay.scrollLeft = 0;
+  }
+
   zoomables.forEach(function (img) {
-    img.addEventListener("click", function () {
-      overlayImg.src = img.src;
-      overlayImg.alt = img.alt;
-      overlay.classList.add("open");
-      document.body.classList.add("lightbox-open");
-      overlay.scrollTop = 0;
-      overlay.scrollLeft = 0;
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.addEventListener("click", function () { open(img); });
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open(img);
+      }
     });
   });
 
